@@ -93,8 +93,36 @@ for the next step.
 
 ## 6. Improvement experiments
 
-Changing one thing at a time (evaluated on the test set for a compact comparison; strictly,
-selection should happen on validation):
+Change **one thing at a time** so each effect is attributable. The table below is the
+**existing published FD001 test-set comparison** — each row was evaluated on the official
+test set (`test_FD001` + `RUL_FD001.txt`) by the current notebook, and those numbers are
+reported unchanged. Please read the **validation protocol note** right after the table
+before using these numbers to choose a model.
+
+> **Validation protocol note (recommended — not yet reflected in the numbers below).**
+> The table above is the existing published comparison, measured directly on the official
+> FD001 test set. Because the same five configurations are also *selected* against those
+> same test numbers, the test set is effectively being used as a validation set, which
+> makes the comparison optimistic as a model-selection protocol. The numbers themselves
+> are unchanged and remain valid as a reported FD001 test-set comparison.
+>
+> Recommended protocol for any future change (same data, same metrics — no numbers above
+> are altered by this note):
+> 1. Split the 100 training engines at **engine level** into 80 train / 20 validation
+>    engines (shuffled by engine id with a fixed seed).
+> 2. Fit the `MinMaxScaler` on the **80 train engines only**; transform the 20 validation
+>    engines and the test set with that scaler.
+> 3. Tune `window`, `dropout`, and the asymmetric `over_penalty` on the 20 validation
+>    engines (validation RMSE + C-MAPSS score).
+> 4. Retrain the chosen configuration on **all 100 training engines** (scaler refit on all
+>    100) and evaluate **once** on `test_FD001`.
+>
+> A drop-in code patch for the notebook is kept separately as `validation_split_patch.md`
+> (applied outside the repo, not yet merged). Until that patch is applied and the notebook
+> is re-run, treat the table above as **existing published FD001 test-set comparison
+> numbers**, not as validation-selected results.
+
+### Existing published FD001 test-set comparison (unchanged)
 
 | Experiment | RMSE | C-MAPSS score |
 |---|---:|---:|
@@ -139,7 +167,9 @@ metric — is the point.**
 
 **Limitations / next steps.** FD001 is the easiest subset (one operating condition);
 FD002/FD004 add regime complexity. Natural extensions: an LSTM comparison, per-engine early
-stopping, and tuning the over-penalty on the validation set rather than the test set.
+stopping, and tuning the over-penalty on the validation set rather than the test set (see the
+validation protocol note in Section 6; the published numbers above were produced before that
+protocol was applied).
 
 ---
 
@@ -161,5 +191,5 @@ stopping, and tuning the over-penalty on the validation set rather than the test
 1. Download the C-MAPSS dataset (NASA Prognostics Data Repository, or Kaggle "NASA
    CMAPSS") and put `train_FD001.txt`, `test_FD001.txt`, `RUL_FD001.txt` in `CMAPSSData/`.
 2. `pip install torch numpy pandas scikit-learn matplotlib`
-3. Run `코드.ipynb` top to bottom. All results and figures are reproducible with a fixed
-   seed (42).
+3. Run `predictive_maintenance_rul.ipynb` top to bottom. All results and figures are
+   reproducible with a fixed seed (42).
