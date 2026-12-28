@@ -117,10 +117,9 @@ before using these numbers to choose a model.
 > 4. Retrain the chosen configuration on **all 100 training engines** (scaler refit on all
 >    100) and evaluate **once** on `test_FD001`.
 >
-> A drop-in code patch for the notebook is kept separately as `validation_split_patch.md`
-> (applied outside the repo, not yet merged). Until that patch is applied and the notebook
-> is re-run, treat the table above as **existing published FD001 test-set comparison
-> numbers**, not as validation-selected results.
+> Until the recommended protocol above is applied and the notebook is re-run, treat the
+> table above as **existing published FD001 test-set comparison numbers**, not as
+> validation-selected results.
 
 ### Existing published FD001 test-set comparison (unchanged)
 
